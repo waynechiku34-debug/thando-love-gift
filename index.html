@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe4ef"><title>To My Princess, Thando ♡</title>
+<style>
+:root{--pink:#f7a9c4;--rose:#d85f8c;--deep:#7d3454;--ink:#65354b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(145deg,#fff8fb,#ffe6f0 48%,#fbd3e2);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;bottom:-40px;opacity:.45;animation:floatUp linear infinite;color:#e78eae}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1;max-width:760px;margin:auto;padding:22px 16px 60px}
+.hero{text-align:center;padding:58px 12px 38px}.eyebrow,.small{letter-spacing:.18em;text-transform:uppercase;font:11px Arial,sans-serif;color:#b45d7f}
+h1{font-size:clamp(40px,10vw,68px);line-height:1.02;margin:18px 0 12px;color:#9d4568;font-weight:normal}
+.subtitle{font-size:18px;line-height:1.6;margin:0 auto;max-width:440px}
+.pill{display:inline-block;border:1px solid #edb5ca;border-radius:99px;padding:9px 15px;margin-top:22px;font:12px Arial,sans-serif;color:#a64d70;background:#ffffff80}
+.card{background:#ffffffd4;border:1px solid #f4c9d9;border-radius:24px;padding:26px 22px;margin:18px 0;box-shadow:0 12px 35px #b85d7f16;backdrop-filter:blur(8px)}
+.section-title{text-align:center;font-size:30px;font-weight:normal;color:#a3476c;margin:0 0 12px}.small{text-align:center}
+.envelope-wrap{text-align:center;padding:18px 0 6px}
+.envelope{border:0;background:linear-gradient(135deg,#f7a9c4,#e77fa5);color:white;padding:17px 26px;border-radius:999px;font:16px Arial,sans-serif;box-shadow:0 8px 20px #d66b9450;cursor:pointer}
+.letter{display:none;margin-top:20px;text-align:left;line-height:1.85;font-size:17px;white-space:pre-line}.letter.show{display:block;animation:reveal .6s ease}
+@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:20px}
+.reason{background:#fff1f6;border:1px solid #f7d4e1;border-radius:17px;padding:16px 13px;text-align:center;line-height:1.5;font-size:15px}
+.reason b{display:block;font-size:22px;margin-bottom:6px;color:#d66b91}
+.videos{display:grid;gap:16px;margin-top:18px}.video-frame{background:#fff1f6;border-radius:18px;padding:9px;border:1px solid #f2c7d8}
+video{width:100%;max-height:520px;display:block;object-fit:contain;background:#2c1721;border-radius:13px}
+.caption{text-align:center;font:13px Arial,sans-serif;color:#a65375;margin:10px 0 2px}
+.song,.countdown{text-align:center;line-height:1.7}.song a{display:inline-block;margin-top:14px;color:white;text-decoration:none;background:#a94d72;padding:12px 19px;border-radius:99px;font:14px Arial,sans-serif}
+.count-grid{display:flex;justify-content:center;gap:10px;margin:20px 0 5px;flex-wrap:wrap}
+.timebox{background:#fff0f5;border:1px solid #f2c7d8;border-radius:16px;min-width:70px;padding:12px 8px}
+.timebox strong{display:block;font:26px Arial,sans-serif;color:#a3476c}.timebox span{font:10px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b16a85}
+.question{text-align:center;overflow:hidden}.question p{font-size:20px;line-height:1.5}
+.choice-area{min-height:130px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:15px 0}
+.choice{border:0;border-radius:999px;padding:14px 26px;cursor:pointer;font:16px Arial,sans-serif;transition:transform .25s,opacity .3s}
+#yes{background:#d65e8c;color:white;box-shadow:0 7px 18px #d65e8c55;z-index:2}#no{background:#f4d9e4;color:#98536d;z-index:1}
+#answer{display:none;font-size:22px;color:#a3476c;line-height:1.5;margin-top:12px}#answer.show{display:block;animation:reveal .5s ease}
+.footer{text-align:center;padding:28px 10px 10px;font-size:14px;color:#a85d7b}
+@media(max-width:440px){.card{padding:22px 17px}.reason{font-size:14px;padding:13px 9px}.hero{padding-top:42px}}
+</style></head><body>
+<div class="hearts" id="hearts"></div><main>
+<header class="hero"><div class="eyebrow">a little something, made with love</div>
+<h1>To my Princess,<br>Thando ♡</h1>
+<p class="subtitle">I wanted to make you a tiny corner of the internet that belongs to you. Every little part is here to remind you how special you are to me.</p>
+<div class="pill">made just for you · with all my love</div></header>
+<section class="card"><div class="small">first, a little surprise</div><h2 class="section-title">A letter for you 💌</h2>
+<div class="envelope-wrap"><button class="envelope" id="openLetter">Tap to open your letter ♡</button></div>
+<div class="letter" id="letter">My Princess,
+
+I don't think you realise how much happiness you bring into my life. Even the smallest moments with you can turn an ordinary day into something I want to remember.
+
+I love getting to know you, hearing your voice, laughing with you and discovering all the little things that make you who you are. You have become someone so special to me, and I'm genuinely grateful that our paths crossed.
+
+I can't promise that every day will be perfect, but I can promise that I'll keep choosing to show you care, patience, honesty and love. I hope you never forget how appreciated you are.
+
+Thank you for being you, Thando. I'm so happy it's you.
+
+Always your boy, ♡</div></section>
+<section class="card"><div class="small">little things i adore</div><h2 class="section-title">Reasons why I love you ♡</h2>
+<div class="reasons">
+<div class="reason"><b>♡</b>Your smile</div><div class="reason"><b>♡</b>Your beautiful energy</div>
+<div class="reason"><b>♡</b>The way you make me laugh</div><div class="reason"><b>♡</b>Hearing your voice</div>
+<div class="reason"><b>♡</b>How uniquely you are you</div><div class="reason"><b>♡</b>Every little moment with you</div>
+</div></section>
+<section class="card"><div class="small">my favourite view</div><h2 class="section-title">The love of my life ♡</h2>
+<p class="subtitle" style="text-align:center;font-size:16px">A few little moments of the girl who makes my heart smile.</p>
+<div class="videos">
+<div class="video-frame"><video controls playsinline preload="metadata"><source src="thando_video_1.mp4" type="video/mp4">Your browser does not support video.</video><div class="caption">my pretty girl ♡</div></div>
+<div class="video-frame"><video controls playsinline preload="metadata"><source src="thando_video_2.mp4" type="video/mp4">Your browser does not support video.</video><div class="caption">forever my favourite person ♡</div></div>
+</div></section>
+<section class="card song"><div class="small">press play when you feel like it</div><h2 class="section-title">Our song 🎧</h2>
+<p><i>“Spread Thin”</i><br>Maria the Scientist</p><p style="font-size:14px">A little song for the feelings I don't always know how to put into words.</p>
+<a href="https://open.spotify.com/search/Spread%20Thin%20Mariah%20the%20Scientist" target="_blank" rel="noopener">Listen to our song ♡</a></section>
+<section class="card countdown"><div class="small">the day our story began</div><h2 class="section-title">27 December 2026 ♡</h2>
+<p>Counting down to the day we started talking.</p>
+<div class="count-grid" id="countGrid">
+<div class="timebox"><strong id="days">--</strong><span>days</span></div><div class="timebox"><strong id="hours">--</strong><span>hours</span></div>
+<div class="timebox"><strong id="minutes">--</strong><span>minutes</span></div><div class="timebox"><strong id="seconds">--</strong><span>seconds</span></div></div>
+<p id="countNote" style="font-size:13px">A date I'll always keep close to my heart.</p></section>
+<section class="card question"><div class="small">one last question, princess</div>
+<h2 class="section-title">Will you keep being my favourite person? 🥹</h2><p>Choose carefully… I might be a little biased. 💗</p>
+<div class="choice-area"><button class="choice" id="yes">YESSS 💗</button><button class="choice" id="no">No</button></div>
+<div id="answer">I KNEW ITTT 😭💕<br>You're stuck with me, Princess. I adore you!</div></section>
+<footer class="footer">made with a whole lot of love, just for Thando ♡<br><span style="font-size:11px">a little world for my Princess</span></footer>
+</main>
+<script>
+const heartBox=document.getElementById('hearts');
+for(let i=0;i<22;i++){const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧'][i%3];h.style.left=(Math.random()*100)+'%';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(9+Math.random()*12)+'s';h.style.animationDelay=(-Math.random()*18)+'s';heartBox.appendChild(h)}
+document.getElementById('openLetter').addEventListener('click',()=>{const l=document.getElementById('letter');l.classList.toggle('show');document.getElementById('openLetter').textContent=l.classList.contains('show')?'Close your letter ♡':'Tap to open your letter ♡'});
+const target=new Date(2026,11,27,0,0,0);
+function tick(){let diff=target-new Date();if(diff<=0){document.getElementById('countGrid').innerHTML='<div class="timebox"><strong>♡</strong><span>our day</span></div>';document.getElementById('countNote').textContent='Our story started on this day. Here’s to every moment still to come. ♡';return}
+const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+[['days',d],['hours',h],['minutes',m],['seconds',s]].forEach(([id,v])=>document.getElementById(id).textContent=String(v).padStart(2,'0'))}
+tick();setInterval(tick,1000);
+let noCount=0,yesScale=1;const yes=document.getElementById('yes'),no=document.getElementById('no'),answer=document.getElementById('answer');
+no.addEventListener('click',()=>{noCount++;yesScale=Math.min(1+noCount*.22,3.3);yes.style.transform=`scale(${yesScale})`;no.style.opacity=String(Math.max(.08,1-noCount*.19));no.style.transform=`scale(${Math.max(.25,1-noCount*.13)})`;if(noCount>=6){no.style.pointerEvents='none';no.style.visibility='hidden'}});
+yes.addEventListener('click',()=>{answer.classList.add('show');no.style.opacity='0';no.style.pointerEvents='none';yes.textContent='SHE SAID YESSS 💗';yes.style.transform='scale(1.12)';answer.scrollIntoView({behavior:'smooth',block:'center'})});
+</script></body></html>
