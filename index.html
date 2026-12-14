@@ -37,7 +37,23 @@ video{width:100%;max-height:520px;display:block;object-fit:contain;background:#2
 #answer{display:none;font-size:22px;color:#a3476c;line-height:1.5;margin-top:12px}#answer.show{display:block;animation:reveal .5s ease}
 .footer{text-align:center;padding:28px 10px 10px;font-size:14px;color:#a85d7b}
 @media(max-width:440px){.card{padding:22px 17px}.reason{font-size:14px;padding:13px 9px}.hero{padding-top:42px}}
+
+#welcome{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 35%,#fffafd,#ffe4ef 65%,#f7c6da);transition:opacity .9s ease,visibility .9s ease}
+#welcome.gone{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-inner{text-align:center;max-width:440px;width:100%;animation:welcomeIn 1s ease both}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.welcome-kicker{font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#b45d7f}
+.welcome-title{font-size:clamp(38px,10vw,56px);font-weight:normal;line-height:1.05;color:#9d4568;margin:18px 0 10px}
+.envelope-scene{position:relative;width:min(290px,78vw);height:190px;margin:30px auto 24px;cursor:pointer;filter:drop-shadow(0 16px 18px #b85d7f30)}
+.envelope-back{position:absolute;inset:18px 0 0;background:#e98bad;border-radius:12px}
+.envelope-paper{position:absolute;left:13%;right:13%;top:0;height:145px;background:#fffafd;border-radius:8px;display:grid;place-items:center;color:#b14e76;font-size:17px;line-height:1.5;padding:14px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.envelope-front{position:absolute;inset:45px 0 0;background:linear-gradient(145deg,#f6b2c9,#dc7199);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);border-radius:0 0 12px 12px}
+.envelope-flap{position:absolute;inset:18px 0 auto;height:105px;background:#f8c3d5;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .65s ease;z-index:2}
+.seal{position:absolute;z-index:3;left:50%;top:88px;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;background:#b94e78;color:white;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 10px #9d456855;transition:opacity .3s ease}
+.envelope-scene.open .envelope-flap{transform:rotateX(180deg)}.envelope-scene.open .envelope-paper{transform:translateY(-85px)}.envelope-scene.open .seal{opacity:0}
+.open-prompt{font:14px Arial,sans-serif;color:#a65375;margin-top:10px}.welcome-button{border:0;border-radius:999px;padding:13px 24px;background:#d65e8c;color:white;font:15px Arial,sans-serif;box-shadow:0 8px 20px #d66b9450;cursor:pointer}
 </style></head><body>
+<div id="welcome" aria-label="Welcome screen"><div class="welcome-inner"><div class="welcome-kicker">a little surprise for you</div><h1 class="welcome-title">For my Princess ♡</h1><p class="subtitle">A little world made just for you, Thando.</p><div class="envelope-scene" id="welcomeEnvelope" role="button" tabindex="0" aria-label="Open your surprise"><div class="envelope-back"></div><div class="envelope-paper">To my favourite girl<br>with all my love ♡</div><div class="envelope-front"></div><div class="envelope-flap"></div><div class="seal">♡</div></div><div class="open-prompt">Tap the envelope to open your surprise 💌</div><button class="welcome-button" id="enterGift">Open my surprise ♡</button></div></div>
 <div class="hearts" id="hearts"></div><main>
 <header class="hero"><div class="eyebrow">a little something, made with love</div>
 <h1>To my Princess,<br>Thando ♡</h1>
@@ -62,12 +78,6 @@ Always your boy, ♡</div></section>
 <div class="reason"><b>♡</b>The way you make me laugh</div><div class="reason"><b>♡</b>Hearing your voice</div>
 <div class="reason"><b>♡</b>How uniquely you are you</div><div class="reason"><b>♡</b>Every little moment with you</div>
 </div></section>
-<section class="card"><div class="small">my favourite view</div><h2 class="section-title">The love of my life ♡</h2>
-<p class="subtitle" style="text-align:center;font-size:16px">A few little moments of the girl who makes my heart smile.</p>
-<div class="videos">
-<div class="video-frame"><video controls playsinline preload="metadata"><source src="thando_video_1.mp4" type="video/mp4">Your browser does not support video.</video><div class="caption">my pretty girl ♡</div></div>
-<div class="video-frame"><video controls playsinline preload="metadata"><source src="thando_video_2.mp4" type="video/mp4">Your browser does not support video.</video><div class="caption">forever my favourite person ♡</div></div>
-</div></section>
 <section class="card song"><div class="small">press play when you feel like it</div><h2 class="section-title">Our song 🎧</h2>
 <p><i>“Spread Thin”</i><br>Maria the Scientist</p><p style="font-size:14px">A little song for the feelings I don't always know how to put into words.</p>
 <a href="https://open.spotify.com/search/Spread%20Thin%20Mariah%20the%20Scientist" target="_blank" rel="noopener">Listen to our song ♡</a></section>
@@ -84,6 +94,13 @@ Always your boy, ♡</div></section>
 <footer class="footer">made with a whole lot of love, just for Thando ♡<br><span style="font-size:11px">a little world for my Princess</span></footer>
 </main>
 <script>
+
+const welcome=document.getElementById('welcome'),welcomeEnvelope=document.getElementById('welcomeEnvelope');
+function enterSurprise(){welcomeEnvelope.classList.add('open');setTimeout(()=>{welcome.classList.add('gone');document.querySelector('main').scrollIntoView({behavior:'smooth'});},650)}
+document.getElementById('enterGift').addEventListener('click',enterSurprise);
+welcomeEnvelope.addEventListener('click',enterSurprise);
+welcomeEnvelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enterSurprise()}});
+
 const heartBox=document.getElementById('hearts');
 for(let i=0;i<22;i++){const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧'][i%3];h.style.left=(Math.random()*100)+'%';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(9+Math.random()*12)+'s';h.style.animationDelay=(-Math.random()*18)+'s';heartBox.appendChild(h)}
 document.getElementById('openLetter').addEventListener('click',()=>{const l=document.getElementById('letter');l.classList.toggle('show');document.getElementById('openLetter').textContent=l.classList.contains('show')?'Close your letter ♡':'Tap to open your letter ♡'});
