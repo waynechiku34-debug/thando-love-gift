@@ -52,6 +52,42 @@ video{width:100%;max-height:520px;display:block;object-fit:contain;background:#2
 .big-envelope:hover{transform:translateY(-5px) scale(1.03)}
 .open-hint{font:13px Arial,sans-serif;color:#a65375;letter-spacing:.04em}
 
+
+/* Version 2 — bigger Princess experience */
+:root{--pink:#f7a9c4;--rose:#d85f8c;--deep:#7d3454;--ink:#65354b}
+body{background:radial-gradient(ellipse at 10% 5%,#fff 0%,transparent 35%),linear-gradient(145deg,#fff8fb,#ffe6f0 48%,#fbd3e2)}
+main{max-width:900px;padding-left:18px;padding-right:18px}
+.hero{padding-top:72px;padding-bottom:48px}
+.hero h1{font-size:clamp(44px,11vw,78px)}
+.card{padding:clamp(24px,4vw,38px);margin:24px 0;border-radius:28px;box-shadow:0 16px 45px #b85d7f1c}
+.section-title{font-size:clamp(28px,5vw,38px)}
+.navbar{position:sticky;top:8px;z-index:10;display:flex;gap:8px;overflow-x:auto;padding:9px;margin:0 auto 22px;background:#fff9;border:1px solid #f3c7d8;border-radius:999px;backdrop-filter:blur(12px);scrollbar-width:none}
+.navbar a{white-space:nowrap;text-decoration:none;color:#98506d;background:#fff0f5;border-radius:99px;padding:9px 13px;font:12px Arial,sans-serif}
+.timeline{display:grid;gap:14px;margin-top:22px}
+.memory{border:1px solid #f0c5d6;border-radius:20px;background:linear-gradient(135deg,#fff7fa,#fff);padding:20px;text-align:left}
+.memory .memory-date{font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#b45d7f}
+.memory h3{font-size:22px;font-weight:normal;color:#a3476c;margin:9px 0}
+.memory p{line-height:1.75;margin:0;color:#75465a}
+.memory button,.surprise-button{margin-top:14px;border:0;border-radius:99px;background:#f8e0e9;color:#994d6c;padding:11px 16px;cursor:pointer;font:13px Arial,sans-serif}
+.memory-extra{display:none;margin-top:12px;padding-top:12px;border-top:1px solid #f3d5e0;line-height:1.7}
+.memory-extra.show{display:block;animation:reveal .45s ease}
+.reasons{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.reason{transition:transform .2s,box-shadow .2s}.reason:hover{transform:translateY(-3px);box-shadow:0 8px 18px #d66b9120}
+.reason-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:22px}
+.reason-item{padding:13px 14px;border-radius:15px;background:#fff4f8;border:1px solid #f5d6e2;line-height:1.5;font-size:14px}
+.reason-item span{color:#cf6e92;margin-right:8px}
+.reason-toolbar{text-align:center;margin-top:18px}
+#reasonCount{font:12px Arial,sans-serif;color:#a65375}
+.secret-box{border:1px dashed #e7a8bf;border-radius:20px;padding:20px;text-align:center;background:#fff8fb}
+.secret-message{display:none;line-height:1.85;font-size:17px;margin-top:15px;white-space:pre-line}
+.secret-message.show{display:block;animation:reveal .6s ease}
+.final-card{text-align:center;background:linear-gradient(145deg,#fff9fc,#ffe8f1 60%,#f9d4e2)}
+.final-heart{font-size:52px;display:block;animation:heartbeat 1.5s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.final-line{font-size:clamp(21px,4vw,30px);line-height:1.55;color:#984563}
+.small-note{font:12px Arial,sans-serif;color:#ae6a85;line-height:1.6}
+@media(max-width:440px){.navbar{border-radius:18px}.navbar a{padding:9px 11px}.memory{padding:17px}}
+
 </style></head><body>
 
 <div id="welcome" aria-label="Welcome screen">
@@ -69,7 +105,11 @@ video{width:100%;max-height:520px;display:block;object-fit:contain;background:#2
 <h1>To my Princess,<br>Thando ♡</h1>
 <p class="subtitle">I wanted to make you a tiny corner of the internet that belongs to you. Every little part is here to remind you how special you are to me.</p>
 <div class="pill">made just for you · with all my love</div></header>
-<section class="card"><div class="small">first, a little surprise</div><h2 class="section-title">A letter for you 💌</h2>
+<nav class="navbar" aria-label="Page sections">
+<a href="#letter-section">Love letter</a><a href="#our-story">Our story</a><a href="#reasons">100 reasons</a><a href="#song-section">Our song</a><a href="#little-secret">Secret note</a><a href="#finale">The end ♡</a>
+</nav>
+
+<section class="card" id="letter-section"><div class="small">first, a little surprise</div><h2 class="section-title">A letter for you 💌</h2>
 <div class="envelope-wrap"><button class="envelope" id="openLetter">Tap to open your letter ♡</button></div>
 <div class="letter" id="letter">My Princess,
 
@@ -88,15 +128,25 @@ Always your boy, ♡</div></section>
 <div class="reason"><b>♡</b>The way you make me laugh</div><div class="reason"><b>♡</b>Hearing your voice</div>
 <div class="reason"><b>♡</b>How uniquely you are you</div><div class="reason"><b>♡</b>Every little moment with you</div>
 </div></section>
-<section class="card song"><div class="small">press play when you feel like it</div><h2 class="section-title">Our song 🎧</h2>
+<section class="card" id="our-story"><div class="small">three moments i want to keep forever</div><h2 class="section-title">Little chapters of us ♡</h2><p class="subtitle" style="font-size:16px">Some memories don't need a big occasion. Sometimes the smallest moments become the ones your heart keeps replaying.</p>
+<div class="timeline">
+<article class="memory"><div class="memory-date">A moment I'll always remember · Chapter 01</div><h3>Our first kiss 💗</h3><p>You told me you weren't feeling okay. I asked if you wanted a kiss, and then I gave you one. It was such a simple moment, but it became one of my favourite memories with you.</p><button type="button" data-memory="memory-one">Read the little extra ♡</button><div class="memory-extra" id="memory-one">I hope you remember that moment with the same softness I do. I didn't need anything fancy. I just wanted to make you feel a little better, even if only for a second. And somehow, that little kiss became a memory I carry around with me. ♡</div></article>
+<article class="memory"><div class="memory-date">The school days · Chapter 02</div><h3>The way I looked at you</h3><p>Back at school, I would catch myself admiring you and realise I couldn't stop. You had this way of catching my attention without even trying.</p><button type="button" data-memory="memory-two">Read the little extra ♡</button><div class="memory-extra" id="memory-two">I could be doing absolutely anything, and then there you were. I would just look at you and think how beautiful you are. Maybe you didn't notice every time, but those little moments meant more to me than you know. 🥹</div></article>
+<article class="memory"><div class="memory-date">A detail I never get tired of · Chapter 03</div><h3>Those eyes of yours ✨</h3><p>It's the way you look at me. Those eyes have a way of making me forget what I was about to say.</p><button type="button" data-memory="memory-three">Read the little extra ♡</button><div class="memory-extra" id="memory-three">If I could save one little thing and replay it whenever I miss you, it would be the way you look at me. I hope you never stop looking at me like that. 💕</div></article>
+</div></section>
+<section class="card" id="reasons"><div class="small">one hundred little reminders</div><h2 class="section-title">100 reasons you're my favourite ♡</h2><p style="text-align:center;line-height:1.7">I could probably write a thousand. Here's a hundred to start with — and somehow, they still won't be enough.</p>
+<div class="reason-list" id="reasonList"></div><div class="reason-toolbar"><div id="reasonCount">100 little reasons, just for you ♡</div></div></section>
+<section class="card song" id="song-section"><div class="small">press play when you feel like it</div><h2 class="section-title">Our song 🎧</h2>
 <p><i>“Spread Thin”</i><br>Maria the Scientist</p><p style="font-size:14px">A little song for the feelings I don't always know how to put into words.</p>
-<a href="https://open.spotify.com/search/Spread%20Thin%20Mariah%20the%20Scientist" target="_blank" rel="noopener">Listen to our song ♡</a></section>
+<a href="https://open.spotify.com/search/Spread%20Thin%20Maria%20the%20Scientist" target="_blank" rel="noopener">Listen to our song ♡</a></section>
 <section class="card countdown"><div class="small">the day our story began</div><h2 class="section-title">27 December 2026 ♡</h2>
 <p>Counting down to the day we started talking.</p>
 <div class="count-grid" id="countGrid">
 <div class="timebox"><strong id="days">--</strong><span>days</span></div><div class="timebox"><strong id="hours">--</strong><span>hours</span></div>
 <div class="timebox"><strong id="minutes">--</strong><span>minutes</span></div><div class="timebox"><strong id="seconds">--</strong><span>seconds</span></div></div>
 <p id="countNote" style="font-size:13px">A date I'll always keep close to my heart.</p></section>
+<section class="card" id="little-secret"><div class="small">for the moments you miss me</div><h2 class="section-title">A little note, just for you 💌</h2><div class="secret-box"><div style="font-size:34px">💗</div><p style="line-height:1.7;margin:8px 0">There's something I want you to read whenever you need a reminder.</p><button class="surprise-button" id="openSecret" type="button">Open your secret note ♡</button><div class="secret-message" id="secretMessage">Hey, my Princess. If you're reading this, I hope you know that somewhere, someone is smiling because you exist. You don't have to be having the best day, saying the perfect thing, or feeling your prettiest to be loved and appreciated. You can just be you. I hope this little corner of the internet reminds you that you're special to me — on the easy days and the difficult ones too. Take a breath, beautiful. I'm sending you the biggest hug. ♡</div></div></section>
+<section class="card final-card" id="finale"><div class="small">before you go, one more thing</div><span class="final-heart">♡</span><h2 class="section-title">If I could choose again…</h2><p class="final-line">I'd still look for you in every room.<br>I'd still admire you from across the school.<br>I'd still ask if you wanted that kiss.<br>And I'd still choose you, Thando.</p><p style="line-height:1.8">Thank you for being part of my story. I hope we keep making memories that we'll laugh about, blush about, and look back on one day with the biggest smiles.</p><p style="font-size:22px;color:#a3476c">I love you, my Princess. ♡</p><div class="small-note">This little world is yours. Come back to it whenever you want.</div></section>
 <section class="card question"><div class="small">one last question, princess</div>
 <h2 class="section-title">Will you keep being my favourite person? 🥹</h2><p>Choose carefully… I might be a little biased. 💗</p>
 <div class="choice-area"><button class="choice" id="yes">YESSS 💗</button><button class="choice" id="no">No</button></div>
@@ -114,12 +164,13 @@ document.body.style.overflow='hidden';
 const heartBox=document.getElementById('hearts');
 for(let i=0;i<22;i++){const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧'][i%3];h.style.left=(Math.random()*100)+'%';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(9+Math.random()*12)+'s';h.style.animationDelay=(-Math.random()*18)+'s';heartBox.appendChild(h)}
 document.getElementById('openLetter').addEventListener('click',()=>{const l=document.getElementById('letter');l.classList.toggle('show');document.getElementById('openLetter').textContent=l.classList.contains('show')?'Close your letter ♡':'Tap to open your letter ♡'});
-const target=new Date(2026,11,27,0,0,0);
-function tick(){let diff=target-new Date();if(diff<=0){document.getElementById('countGrid').innerHTML='<div class="timebox"><strong>♡</strong><span>our day</span></div>';document.getElementById('countNote').textContent='Our story started on this day. Here’s to every moment still to come. ♡';return}
-const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
-[['days',d],['hours',h],['minutes',m],['seconds',s]].forEach(([id,v])=>document.getElementById(id).textContent=String(v).padStart(2,'0'))}
-tick();setInterval(tick,1000);
-let noCount=0,yesScale=1;const yes=document.getElementById('yes'),no=document.getElementById('no'),answer=document.getElementById('answer');
-no.addEventListener('click',()=>{noCount++;yesScale=Math.min(1+noCount*.22,3.3);yes.style.transform=`scale(${yesScale})`;no.style.opacity=String(Math.max(.08,1-noCount*.19));no.style.transform=`scale(${Math.max(.25,1-noCount*.13)})`;if(noCount>=6){no.style.pointerEvents='none';no.style.visibility='hidden'}});
-yes.addEventListener('click',()=>{answer.classList.add('show');no.style.opacity='0';no.style.pointerEvents='none';yes.textContent='SHE SAID YESSS 💗';yes.style.transform='scale(1.12)';answer.scrollIntoView({behavior:'smooth',block:'center'})});
-</script></body></html>
+
+// Memory cards open their personal little notes.
+document.querySelectorAll('[data-memory]').forEach(btn=>btn.addEventListener('click',()=>{const panel=document.getElementById(btn.dataset.memory);panel.classList.toggle('show');btn.textContent=panel.classList.contains('show')?'Close this memory ♡':'Read the little extra ♡'}));
+// The secret note is only revealed when Princess opens it.
+document.getElementById('openSecret').addEventListener('click',()=>{const note=document.getElementById('secretMessage');note.classList.toggle('show');document.getElementById('openSecret').textContent=note.classList.contains('show')?'Fold your note ♡':'Open your secret note ♡'});
+// One hundred reasons, including the memories Wayne shared.
+const reasons100=[
+'Your eyes — especially the way you look at me.','The way you became impossible not to admire at school.','Our first kiss, and how that little moment stayed with me.','Your smile and the way it changes my whole mood.','The fact that being around you feels special.','The little things you do without even noticing.','Your presence can make an ordinary day feel different.','The way I can get lost just looking at you.','How one small moment with you can become a favourite memory.','The way you make me want to be more thoughtful.',
+'Your voice.','Your laugh.','Your beautiful face.','The way you make me smile at my phone.','How I look forward to hearing from you.','The way you cross my mind randomly.','How even a simple conversation with you matters.','The way you make moments feel worth remembering.','Your softness.','Your uniqueness.',
+'The way you make me feel lucky.','How you can make me nervous in the sweetest 
